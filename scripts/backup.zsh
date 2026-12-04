@@ -8,7 +8,8 @@ cd "${SCRIPT_DIR}"
 
 WALLPAPER_BACKUP_DIR="${SCRIPT_DIR}"
 WALLPAPER_BACKUP_FILE="${WALLPAPER_BACKUP_DIR}/Desktop.png"
-WALLPAPER_STATE_FILE="${SCRIPT_DIR}/last_wallpaper_state.txt"
+STATE_DIR="$HOME/.local/state/new-setup"
+WALLPAPER_STATE_FILE="${STATE_DIR}/last_wallpaper_state.txt"
 
 TARGET_BRANCH="main"
 AUTO_PUSH="${AUTO_PUSH:-true}"
@@ -66,6 +67,7 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 # Ensure wallpaper state file exists
+mkdir -p "${STATE_DIR}"
 if [[ ! -f "${WALLPAPER_STATE_FILE}" ]]; then
     : > "${WALLPAPER_STATE_FILE}"
 fi
@@ -170,7 +172,6 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         fi
         setopt null_glob
         typeset -a managed_files=(
-            "${WALLPAPER_STATE_FILE}"
             "${WALLPAPER_BACKUP_FILE}"
             "${SCRIPT_DIR}/Brewfile"
             "${SCRIPT_DIR}/Brewfile.mas"

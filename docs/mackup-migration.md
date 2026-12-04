@@ -57,8 +57,12 @@ inventory's legacy/partial entries without equivalent backup coverage.
   have no meaningful settings to import.
 - Existing shell dependencies such as Oh My Zsh and the configured Ruby version must
   still be installed separately. No shell config was rewritten to hide missing dependencies.
-- Git identity is preserved as existing configuration; use a private repo if you do
-  not want that identity and other personal preferences published.
+- Git identity is preserved in the machine-local `~/.gitconfig.local` include, not
+  in source control. Greeting/weather preferences live in local shell files under
+  `~/.config/new-setup/`; wallpaper path state lives under `~/.local/state/new-setup/`.
+  These need a separate private backup. Git author metadata is a separate privacy
+  setting; this checkout uses repository-local GitHub username/noreply authorship.
+  Previously published personal values still exist in history.
 
 ## Retiring Mackup
 

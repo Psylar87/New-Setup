@@ -71,6 +71,44 @@ preserves restrictive permissions, and `.tmpl` marks a template. `private_` is
 **not encryption**. Home-directory paths in shell configs are templated for restore
 on another account. macOS application-support files are skipped on other platforms.
 
+### Machine-local personal settings
+
+Personal values are deliberately **not restored from this public repository**:
+
+- Git identity: `~/.gitconfig.local`, included by the managed `~/.gitconfig`.
+- Zsh greeting/weather preferences: `~/.config/new-setup/local.zsh`.
+- Fish greeting/weather preferences: `~/.config/new-setup/local.fish`.
+- Wallpaper path/change state: `~/.local/state/new-setup/last_wallpaper_state.txt`.
+
+These paths are excluded from chezmoi and Git capture. Keep a separate private
+backup if you want them available on a new machine. Configure a new machine with:
+
+```sh
+git config --file ~/.gitconfig.local user.name "Your Name"
+git config --file ~/.gitconfig.local user.email "you@example.com"
+mkdir -p ~/.config/new-setup
+chmod 700 ~/.config/new-setup
+```
+
+In `local.zsh`, set `export DOTFILES_GREETING='Hello'` and
+`export DOTFILES_WEATHER_LOCATION='YourCity,YourRegion'`.
+In `local.fish`, use `set -gx DOTFILES_GREETING 'Hello'` and
+`set -gx DOTFILES_WEATHER_LOCATION 'YourCity,YourRegion'`.
+Set these files and `~/.gitconfig.local` to mode `600`. Without a local location,
+`weather` explains how to configure it rather than guessing your location.
+
+Git commit metadata is public independently of config files. For this public
+repository, configure a repository-local username and GitHub noreply email:
+
+```sh
+git config --local user.name "YOUR_GITHUB_USERNAME"
+git config --local user.email "YOUR_GITHUB_NOREPLY_EMAIL"
+```
+
+Use the noreply address shown in GitHub's email settings. This does not change
+your machine-local identity for other repositories. Deleting personal values from
+the current files does **not** erase previously published commits.
+
 ### Backup integration
 
 ```sh
@@ -93,6 +131,8 @@ Unapplied edits to a tracked source file also stop capture rather than being ove
 Possible secrets stop capture before Git commit/push; detection is a safeguard,
 not a guarantee, so review changes before publishing. Existing staged user work
 also prevents the script from making an automatic commit.
+Privacy checks reject inline Git identity, literal weather locations, and
+accidentally copied local-preference files before capture/publication.
 
 ### Legacy application settings
 

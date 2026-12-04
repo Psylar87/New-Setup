@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -166,6 +167,106 @@ class DotfilesTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "not approved"):
             self.module.backup()
 
+    def test_source_inline_git_identity_is_rejected(self):
+        source = self.root / "home/private_dot_gitconfig"
+        source.write_text('[user]\nname = Example Person\nemail = person@example.invalid\n')
+        with self.assertRaisesRegex(RuntimeError, "Git identity must stay"):
+            self.module.audit_sources()
+
+    def test_live_inline_git_identity_is_not_captured(self):
+        source = self.root / "home/private_dot_gitconfig"
+        source.write_text('[include]\npath = ~/.gitconfig.local\n')
+        policy = json.loads(self.module.POLICY.read_text())
+        policy["files"].append(".gitconfig")
+        self.module.POLICY.write_text(json.dumps(policy))
+        self.git("add", "home", "config")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "Git include fixture")
+        self.restore()
+        (self.home / ".gitconfig").write_text('[user]\nname = Example Person\n')
+        with self.assertRaisesRegex(RuntimeError, "Git identity must stay"):
+            self.module.backup()
+        self.assertNotIn("Example Person", source.read_text())
+
+    def test_literal_weather_location_is_rejected(self):
+        source = self.root / "home/dot_zprofile"
+        source.write_text("alias weather='curl wttr.in/ExampleCity,ExampleRegion?u&F'\n")
+        with self.assertRaisesRegex(RuntimeError, "Weather location must stay"):
+            self.module.audit_sources()
+
+    def test_local_preferences_cannot_enter_source(self):
+        source = self.root / "home/private_dot_gitconfig.local"
+        source.write_text("[user]\nname = Example Person\n")
+        with self.assertRaisesRegex(RuntimeError, "Machine-local preferences"):
+            self.module.audit_sources()
+
+    def test_restore_preserves_local_identity_and_shell_preferences(self):
+        source = self.root / "home/private_dot_gitconfig"
+        source.write_text('[include]\npath = ~/.gitconfig.local\n')
+        local_git = self.home / ".gitconfig.local"
+        local_git.write_text('[user]\nname = Example Person\nemail = person@example.invalid\n')
+        local_shell = self.home / ".config/new-setup/local.zsh"
+        local_shell.parent.mkdir(parents=True)
+        local_shell.write_text("export DOTFILES_WEATHER_LOCATION=ExampleCity\n")
+        self.restore()
+        identity = subprocess.run(
+            ["git", "config", "--global", "--includes", "--get", "user.email"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        self.assertEqual(identity, "person@example.invalid")
+        self.assertIn("ExampleCity", local_shell.read_text())
+        self.assertIn("Example Person", local_git.read_text())
+        self.assertNotIn("Example Person", source.read_text())
+
+    def test_local_preferences_are_ignored_by_chezmoi(self):
+        shutil.copy2(ROOT / "home/.chezmoiignore", self.root / "home/.chezmoiignore")
+        (self.root / "home/private_dot_gitconfig.local").write_text("local only\n")
+        local_dir = self.root / "home/dot_config/new-setup"
+        local_dir.mkdir(parents=True)
+        (local_dir / "local.zsh").write_text("local only\n")
+        self.assertNotIn(".gitconfig.local", self.module.managed())
+        self.assertNotIn(".config/new-setup/local.zsh", self.module.managed())
+
+    def test_zsh_weather_uses_local_location_and_handles_missing_value(self):
+        text = (ROOT / "home/private_dot_zshrc.tmpl").read_text()
+        function = re.search(r"(?ms)^function weather \{\n.*?^\}", text).group()
+        script = function + """
+DOTFILES_WEATHER_LOCATION='Example City,Region'
+function curl { print -r -- "$1"; }
+weather
+"""
+        result = subprocess.run(["zsh", "-fc", script], check=True, capture_output=True, text=True)
+        self.assertEqual(result.stdout.strip(), "https://wttr.in/Example%20City,Region?u&F")
+        result = subprocess.run(
+            ["zsh", "-fc", function + "\nunset DOTFILES_WEATHER_LOCATION\nweather"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("local.zsh", result.stderr)
+
+    @unittest.skipUnless(shutil.which("fish"), "fish is required")
+    def test_fish_weather_uses_local_location_and_handles_missing_value(self):
+        text = (ROOT / "home/dot_config/private_fish/private_config.fish.tmpl").read_text()
+        function = re.search(r"(?ms)^function weather\n.*?^end$", text).group()
+        script = function + """
+set -gx DOTFILES_WEATHER_LOCATION 'Example City,Region'
+function curl
+    printf '%s\\n' "$argv[1]"
+end
+weather
+"""
+        result = subprocess.run(
+            ["fish", "--no-config", "-c", script], check=True, capture_output=True, text=True,
+        )
+        self.assertEqual(result.stdout.strip(), "https://wttr.in/Example%20City%2CRegion?u&F")
+        result = subprocess.run(
+            ["fish", "--no-config", "-c",
+             function + "\nset -e DOTFILES_WEATHER_LOCATION\nweather"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("local.fish", result.stderr)
+
     def test_full_repository_restores_to_an_empty_home(self):
         shutil.copytree(ROOT / "home", self.root / "home", dirs_exist_ok=True)
         shutil.copy2(ROOT / "config/dotfiles.json", self.root / "config/dotfiles.json")
@@ -174,7 +275,7 @@ class DotfilesTests(unittest.TestCase):
         self.assertFalse(self.target.is_symlink())
         self.assertIn("ctrl+alt+s", self.target.read_text())
         self.assertIn(str(self.home), (self.home / ".zprofile").read_text())
-        self.assertNotIn("/Users/brandoncard", (self.home / ".zprofile").read_text())
+        self.assertIn(f'{self.home}/.local/bin', (self.home / ".zprofile").read_text())
 
     def test_restore_does_not_run_chezmoi_scripts(self):
         sentinel = self.home / "hook-ran"
@@ -219,6 +320,11 @@ class DotfilesTests(unittest.TestCase):
         self.assertEqual(self.source.read_text(), "-- live backup test\n")
         self.assertEqual(self.target.read_text(), "-- live backup test\n")
         self.assertNotEqual(self.git("rev-parse", "HEAD").stdout, before)
+        self.assertTrue((self.module.STATE / "last_wallpaper_state.txt").is_file())
+        self.assertFalse((self.root / "last_wallpaper_state.txt").exists())
+        self.assertNotIn(
+            b"last_wallpaper_state.txt", self.git("ls-files").stdout,
+        )
 
     def test_backup_script_does_not_commit_existing_staged_work(self):
         self.restore()

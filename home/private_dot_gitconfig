@@ -3,10 +3,9 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[user]
-	name = Brandon Card
-	email = bozo3887@gmail.com
 [init]
 	defaultBranch = main
 [pull]
 	rebase = true
+[include]
+	path = ~/.gitconfig.local

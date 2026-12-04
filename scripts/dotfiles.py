@@ -67,6 +67,39 @@ def check_secrets(path):
             raise RuntimeError(f"Possible secret in {path}:{line}; capture stopped.")
 
 
+def check_privacy(path):
+    name = path.name
+    if name == ".gitconfig" or re.fullmatch(
+        r"(?:(?:private|readonly|executable)_)*dot_gitconfig(?:\.tmpl)?", name
+    ):
+        result = subprocess.run(
+            ["git", "config", "--no-includes", "--file", str(path),
+             "--get-regexp", r"^user\.(name|email)$"],
+            capture_output=True,
+        )
+        if result.returncode == 0:
+            raise RuntimeError(f"Git identity must stay in ~/.gitconfig.local, not {path}.")
+        if result.returncode != 1:
+            raise RuntimeError(f"Could not audit Git configuration: {path}")
+    if re.search(r"wttr\.in/[A-Za-z0-9][A-Za-z0-9,._%+-]*", path.read_text()):
+        raise RuntimeError(f"Weather location must stay in machine-local settings, not {path}.")
+
+
+def audit_sources():
+    for source in (ROOT / "home").rglob("*"):
+        if source.is_symlink():
+            raise RuntimeError(f"Unexpected source symlink requires review: {source}")
+        if re.fullmatch(
+            r"(?:(?:private|readonly|executable)_)*dot_gitconfig\.local(?:\.tmpl)?",
+            source.name,
+        ) or any(part in ("new-setup", "private_new-setup")
+                 for part in source.relative_to(ROOT / "home").parts):
+            raise RuntimeError(f"Machine-local preferences must not be stored in home/: {source}")
+        if source.is_file() and not source.name.startswith("encrypted_"):
+            check_secrets(source)
+            check_privacy(source)
+
+
 def snapshot(paths):
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     backup = STATE / "backups" / (stamp + "-" + uuid.uuid4().hex[:8])
@@ -113,11 +146,7 @@ def backup():
     changes = []
     templates = []
     # Audit the source too: staging home/ must not publish a newly introduced secret.
-    for source in (ROOT / "home").rglob("*"):
-        if source.is_symlink():
-            raise RuntimeError(f"Unexpected source symlink requires review: {source}")
-        if source.is_file() and not source.name.startswith("encrypted_"):
-            check_secrets(source)
+    audit_sources()
     for relative, entry in managed().items():
         if not allowed(relative):
             raise RuntimeError(f"Config is not approved for unattended backup: {relative}")
@@ -137,6 +166,7 @@ def backup():
         if target.read_bytes() == source.read_bytes():
             continue
         check_secrets(target)
+        check_privacy(target)
         # Do not overwrite unapplied edits to tracked repository files.
         dirty = subprocess.run(
             ["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", str(source)],
@@ -161,7 +191,7 @@ def backup():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("restore", "backup", "check"))
+    parser.add_argument("command", choices=("restore", "backup", "check", "audit"))
     args = parser.parse_args()
     os.umask(0o077)
     if not shutil.which("chezmoi"):
@@ -171,9 +201,12 @@ def main():
         restore()
     elif args.command == "backup":
         backup()
-    else:
+    elif args.command == "check":
         chezmoi("verify", "--exclude=scripts")
         print("All managed configs match.")
+    else:
+        audit_sources()
+        print("Source secret/privacy safeguards passed.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,10 @@
 # ~/.config/fish/config.fish
 
+# Personal preferences stay outside chezmoi's source state.
+if test -r "$HOME/.config/new-setup/local.fish"
+    source "$HOME/.config/new-setup/local.fish"
+end
+
 # -----------------------------
 # PATH / Environment
 # -----------------------------
@@ -29,7 +34,11 @@ end
 function fish_greeting
     echo
     if test -x {{ .chezmoi.homeDir }}/go/bin/figurine
-        {{ .chezmoi.homeDir }}/go/bin/figurine -f "3d.flf" Psylar87
+        set -l greeting Hello
+        if set -q DOTFILES_GREETING
+            set greeting "$DOTFILES_GREETING"
+        end
+        {{ .chezmoi.homeDir }}/go/bin/figurine -f "3d.flf" "$greeting"
     end
     echo
     echo
@@ -95,13 +104,23 @@ if status --is-interactive
     abbr --add --global mdl 'markdownlint-cli2'
     abbr --add --global md 'gh markdown-preview'
 
-    abbr --add --global weather 'curl "wttr.in/Standish,Michigan?u&F"'
+    # Weather is now a function using the machine-local location.
+    abbr --erase weather
     abbr --add --global star 'nc towel.blinkenlights.nl 23'
 end
 
 # -----------------------------
 # Functions
 # -----------------------------
+function weather
+    if not set -q DOTFILES_WEATHER_LOCATION; or test -z "$DOTFILES_WEATHER_LOCATION"
+        echo "Set DOTFILES_WEATHER_LOCATION in ~/.config/new-setup/local.fish first." >&2
+        return 1
+    end
+    set -l location (string escape --style=url -- "$DOTFILES_WEATHER_LOCATION")
+    curl "https://wttr.in/$location?u&F"
+end
+
 # Remote edit helper
 function sshedit
     set -l src $argv[1]

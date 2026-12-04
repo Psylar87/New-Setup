@@ -1,3 +1,8 @@
+# Personal preferences stay outside chezmoi's source state.
+if [[ -r "$HOME/.config/new-setup/local.zsh" ]]; then
+  source "$HOME/.config/new-setup/local.zsh"
+fi
+
 # Ghostty Re-center (run once per interactive shell)
 if [[ -o interactive && "$TERM_PROGRAM" == "ghostty" ]]; then
   autoload -Uz add-zsh-hook
@@ -21,7 +26,7 @@ fi
 
 # Figurine welcome message
 echo ""
-{{ .chezmoi.homeDir }}/go/bin/figurine -f "3d.flf" Psylar87
+{{ .chezmoi.homeDir }}/go/bin/figurine -f "3d.flf" "${DOTFILES_GREETING:-Hello}"
 echo ""
 echo ""
 
@@ -176,7 +181,13 @@ alias mdl="markdownlint-cli2"
 alias md="gh markdown-preview"
 
 # Fun / Miscellaneous
-alias weather='curl "wttr.in/Standish,Michigan?u&F"'
+function weather {
+  if [[ -z "${DOTFILES_WEATHER_LOCATION:-}" ]]; then
+    print -u2 "Set DOTFILES_WEATHER_LOCATION in ~/.config/new-setup/local.zsh first."
+    return 1
+  fi
+  curl "https://wttr.in/${DOTFILES_WEATHER_LOCATION// /%20}?u&F"
+}
 alias star="nc towel.blinkenlights.nl 23"
 
 

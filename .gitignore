@@ -4,3 +4,10 @@
 __pycache__/
 *.pyc
 .backup.lock/
+.gitconfig.local
+local.zsh
+local.fish
+last_wallpaper_state.txt
+home/*dot_gitconfig.local*
+home/**/new-setup/
+home/**/private_new-setup/

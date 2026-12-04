@@ -15,6 +15,10 @@
 .config/exercism/user.json
 .config/fish/fish_variables
 .local/share/opencode/auth.json
+.gitconfig.local
+.config/new-setup
+.config/new-setup/**
+.local/state/new-setup/**
 
 {{ if ne .chezmoi.os "darwin" }}
 Library/**

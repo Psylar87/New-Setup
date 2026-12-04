@@ -57,7 +57,7 @@ else
 fi
 
 echo ""
-echo "Would you like to configure Mackup for syncing application settings? (y/n): "
+echo "Restore legacy app settings from Mackup? (kept until migration is complete) (y/n): "
 read MACKUP_REPLY
 echo ""
 
@@ -98,11 +98,13 @@ if [[ $MACKUP_REPLY =~ ^[Yy]es$ ]] || [[ $MACKUP_REPLY =~ ^[Yy]$ ]]; then
     if [[ $MACKUP_ENGINE =~ ^[1-3]$ ]]; then
         echo "Restoring Mackup settings..."
         mackup restore --force || echo "Warning: Mackup restore failed"
-        mackup uninstall --force || echo "Warning: Mackup uninstall failed"
     fi
 else
     echo "Skipping Mackup setup"
 fi
+
+echo "Restoring repository configurations with chezmoi..."
+zsh "${SCRIPT_DIR}/scripts/restore-configs.zsh"
 
 echo "Customizing macOS defaults..."
 defaults write -g AppleInterfaceStyle -string "Dark" 2>/dev/null && killall SystemUIServer 2>/dev/null && echo "Dark mode enabled" || echo "Warning: Could not set dark mode"

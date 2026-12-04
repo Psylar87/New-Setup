@@ -1,0 +1,85 @@
+# Use nushell as default
+# command = /opt/homebrew/bin/nu
+
+
+# Fonts
+font-family = 'JetBrainsMono Nerd Font Mono'
+font-size = 14
+window-title-font-family = 'JetBrainsMono Nerd Font Mono'
+
+
+# Theming
+theme = Catppuccin Mocha
+background-opacity = 0.8
+
+
+# Cursor
+cursor-style = block
+shell-integration-features = no-cursor
+cursor-color = #74C7EC
+cursor-text = #1E1E2F
+
+
+# Mouse
+mouse-hide-while-typing = true
+
+
+# MacOS
+macos-icon = xray
+macos-titlebar-style = tabs
+macos-window-shadow = false
+macos-option-as-alt = true
+
+
+# Updates
+auto-update = check
+auto-update-channel = stable
+
+
+# Window
+window-height = 64
+window-width = 250
+resize-overlay = always
+window-padding-balance = true
+window-padding-y = 10
+window-padding-x = 10
+
+
+# Cursor manipulation
+keybind = cmd+right=text:\x05
+keybind = cmd+left=text:\x01
+keybind = alt+left=esc:b
+keybind = alt+right=esc:f
+
+
+# Deletion
+keybind = cmd+delete=text:\x0b
+keybind = cmd+backspace=text:\x15
+keybind = opt+delete=esc:d
+
+
+# Close
+confirm-close-surface = false
+
+
+# Clipboard
+clipboard-read = allow
+clipboard-write = allow
+copy-on-select = true
+
+
+# Shader
+#custom-shader = shaders/animated-gradient-shader.glsl
+#custom-shader = shaders/tft.glsl
+#custom-shader = shaders/starfield-colors.glsl
+#custom-shader = shaders/smoke-and-ghost.glsl
+#custom-shader = shaders/retro-terminal.glsl
+#custom-shader = shaders/bloom.glsl
+#custom-shader = shaders/negative.glsl
+#custom-shader = shaders/just-snow.glsl
+#custom-shader = shaders/gradient-background.glsl
+#custom-shader = shaders/cubes.glsl
+#custom-shader = shaders/crt.glsl
+
+# Auto ls on startup
+input = eza --color=auto --icons -a --git\n

@@ -12,7 +12,7 @@ WALLPAPER_STATE_FILE="${SCRIPT_DIR}/last_wallpaper_state.txt"
 
 TARGET_BRANCH="main"
 AUTO_PUSH="${AUTO_PUSH:-true}"
-KEEP_MACKUP_UNINSTALL="${KEEP_MACKUP_UNINSTALL:-true}"
+LEGACY_MACKUP="${LEGACY_MACKUP:-true}"
 
 LOCK_DIR="${SCRIPT_DIR}/.backup.lock"
 
@@ -145,13 +145,17 @@ else
     warn "Skipping Brewfile export: brew not installed"
 fi
 
-# -------- Mackup --------
-run_optional_if_exists mackup "Running Mackup backup" mackup backup --force
-if [[ "${KEEP_MACKUP_UNINSTALL}" == "true" ]]; then
-    run_optional_if_exists mackup "Running Mackup uninstall" mackup link uninstall --force
+# -------- Legacy Mackup coverage retained during the migration --------
+if [[ "${LEGACY_MACKUP}" == "true" ]]; then
+    run_optional_if_exists mackup "Backing up remaining legacy application settings" mackup backup --force
 else
-    log "Skipping Mackup uninstall (KEEP_MACKUP_UNINSTALL=false)"
+    log "Skipping legacy Mackup backup (LEGACY_MACKUP=false)"
 fi
+
+# -------- chezmoi: live configs -> repository (never apply during backup) --------
+log "Capturing approved chezmoi configurations"
+# Legacy backup has already run. Fail before Git commit/push if capture needs review.
+zsh "${SCRIPT_DIR}/scripts/backup-configs.zsh"
 
 # -------- Git commit/push --------
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -160,6 +164,10 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     if [[ "${current_branch}" != "${TARGET_BRANCH}" ]]; then
         log "Skipping git commit/push: current branch '${current_branch}' is not '${TARGET_BRANCH}'"
     else
+        if ! git diff --cached --quiet; then
+            warn "Existing staged changes need review; skipping automatic commit/push"
+            exit 1
+        fi
         setopt null_glob
         typeset -a managed_files=(
             "${WALLPAPER_STATE_FILE}"
@@ -167,9 +175,20 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
             "${SCRIPT_DIR}/Brewfile"
             "${SCRIPT_DIR}/Brewfile.mas"
             "${SCRIPT_DIR}/scripts/backup.zsh"
+            "${SCRIPT_DIR}/scripts/backup-configs.zsh"
+            "${SCRIPT_DIR}/scripts/restore-configs.zsh"
+            "${SCRIPT_DIR}/scripts/dotfiles.py"
             "${SCRIPT_DIR}/scripts/setup.zsh"
             "${SCRIPT_DIR}/scripts/dock.zsh"
             "${SCRIPT_DIR}/scripts/.gitignore"
+            "${SCRIPT_DIR}/.chezmoiroot"
+            "${SCRIPT_DIR}/.gitignore"
+            "${SCRIPT_DIR}/config/dotfiles.json"
+            "${SCRIPT_DIR}/README.md"
+            "${SCRIPT_DIR}/docs/mackup-inventory.json"
+            "${SCRIPT_DIR}/docs/mackup-migration.md"
+            "${SCRIPT_DIR}/scripts/inventory-mackup.py"
+            "${SCRIPT_DIR}/scripts/tests/test_dotfiles.py"
         )
 
         for managed_file in "${managed_files[@]}"; do
@@ -177,6 +196,9 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
                 git add "${managed_file}"
             fi
         done
+
+        # Scope staging to configuration source files, never the entire checkout.
+        git add -- "${SCRIPT_DIR}/home"
 
         if ! git diff --cached --quiet; then
             git commit -m "chore(backup): auto update"

@@ -1,0 +1,665 @@
+{
+  "generated": "2026-12-04T04:51:54.046935+00:00",
+  "method": "mackup --dry-run --verbose backup; no backup/restore was performed",
+  "path_count": 93,
+  "summary": {
+    "legacy": 53,
+    "chezmoi": 25,
+    "partial": 8,
+    "excluded-from-git": 6,
+    "separate-backup": 1
+  },
+  "entries": [
+    {
+      "application": "adobe-camera-raw",
+      "path": "Library/Application Support/Adobe/CameraRaw",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "aldente",
+      "path": "Library/Application Support/AlDente",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "aldente",
+      "path": "Library/Preferences/com.apphousekitchen.aldente-pro.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "alt-tab",
+      "path": "Library/Preferences/com.lwouis.alt-tab-macos.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "appcleaner",
+      "path": "Library/Preferences/net.freemacsoft.AppCleaner-SmartDelete.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "appcleaner",
+      "path": "Library/Preferences/net.freemacsoft.AppCleaner.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "apple-music",
+      "path": "Library/Preferences/com.apple.Music.eq.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "apple-music",
+      "path": "Library/Preferences/com.apple.Music.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "bash",
+      "path": ".profile",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "bat",
+      "path": ".config/bat/config",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "bat",
+      "path": ".config/bat/themes",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "btop",
+      "path": ".config/btop",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "claude-code",
+      "path": ".claude/settings.json",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "claude-code",
+      "path": ".claude/skills",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "cyberduck",
+      "path": "Library/Group Containers/G69SCX94XU.duck/Library/Application Support/duck",
+      "directory": true,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "cyberduck",
+      "path": "Library/Preferences/ch.sudo.cyberduck.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "docker",
+      "path": ".docker/config.json",
+      "directory": false,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "docker",
+      "path": ".docker/daemon.json",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "emacs",
+      "path": ".emacs.d",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "exercism",
+      "path": ".config/exercism",
+      "directory": true,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "fish",
+      "path": ".config/fish/completions",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "fish",
+      "path": ".config/fish/conf.d",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "fish",
+      "path": ".config/fish/config.fish",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "fish",
+      "path": ".config/fish/fish_variables",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "fish",
+      "path": ".config/fish/functions",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "fisher",
+      "path": ".config/fish/fish_plugins",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "ghostty",
+      "path": ".config/ghostty/config",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "git",
+      "path": ".gitconfig",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "github-cli",
+      "path": ".config/gh/config.yml",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "gnupg",
+      "path": ".gnupg/gpg-agent.conf",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "gnupg",
+      "path": ".gnupg/gpg.conf",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "handbrake",
+      "path": "Library/Containers/fr.handbrake.HandBrake/Data/Library/Application Support/HandBrake/UserPresets.json",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "homebrew",
+      "path": "Brewfile",
+      "directory": false,
+      "status": "separate-backup",
+      "reason": "The backup script exports installed packages to the repository Brewfile."
+    },
+    {
+      "application": "htop",
+      "path": ".config/htop/htoprc",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "iina",
+      "path": "Library/Application Support/com.colliderli.iina/input_conf",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "iina",
+      "path": "Library/Preferences/com.colliderli.iina.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "illustrator",
+      "path": "Library/Application Support/Adobe/OOBE",
+      "directory": true,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "iterm2",
+      "path": ".config/iterm2/AppSupport/DynamicProfiles",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "iterm2",
+      "path": "Library/Preferences/com.googlecode.iterm2.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "karabiner-elements",
+      "path": ".config/karabiner",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "kitty",
+      "path": ".config/kitty/kitty.conf",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "lazygit",
+      "path": "Library/Application Support/lazygit/config.yml",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "mackup",
+      "path": ".mackup.cfg",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/PDF Services",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/Preferences/.GlobalPreferences.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/Preferences/com.apple.symbolichotkeys.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/Scripts",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/Speech/Speakable Items",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "macosx",
+      "path": "Library/Workflows",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "neofetch",
+      "path": ".config/neofetch/config.conf",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "neovim",
+      "path": ".config/nvim/init.lua",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "neovim",
+      "path": ".config/nvim/lua",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "nushell",
+      "path": "Library/Application Support/nushell/config.nu",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "nushell",
+      "path": "Library/Application Support/nushell/env.nu",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "obs",
+      "path": "Library/Preferences/com.obsproject.obs-studio.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "opencode",
+      "path": ".config/opencode/opencode.jsonc",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "opencode",
+      "path": ".local/share/opencode/auth.json",
+      "directory": false,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "p10k",
+      "path": ".p10k.zsh",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "photoshop",
+      "path": "Library/Preferences/com.adobe.Photoshop.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "rectangle",
+      "path": "Library/Preferences/com.knollsoft.Rectangle.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "spotify",
+      "path": "Library/Preferences/com.spotify.client.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "ssh",
+      "path": ".ssh/config",
+      "directory": false,
+      "status": "excluded-from-git",
+      "reason": "May contain credentials or private connection/account data; legacy backup retained."
+    },
+    {
+      "application": "starship",
+      "path": ".config/starship.toml",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "stats",
+      "path": "Library/Preferences/eu.exelban.Stats.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "telegram_macos",
+      "path": "Library/Preferences/ru.keepcoder.Telegram.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "terminal",
+      "path": "Library/Preferences/com.apple.Terminal.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "tmux",
+      "path": ".tmux.conf",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "tower",
+      "path": "Library/Preferences/com.fournova.Tower3.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "tower-3",
+      "path": "Library/Preferences/com.fournova.Tower3.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "transmission",
+      "path": "Library/Application Support/Transmission/blocklists",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "transmission",
+      "path": "Library/Preferences/org.m0k.transmission.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "transmit",
+      "path": "Library/Preferences/com.panic.Transmit.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "vlc",
+      "path": "Library/Application Support/org.videolan.vlc",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "vlc",
+      "path": "Library/Preferences/org.videolan.vlc",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "vlc",
+      "path": "Library/Preferences/org.videolan.vlc.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "vscode",
+      "path": "Library/Application Support/Code/User/keybindings.json",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "vscode",
+      "path": "Library/Application Support/Code/User/settings.json",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "vscode",
+      "path": "Library/Application Support/Code/User/snippets",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "warp",
+      "path": ".warp",
+      "directory": true,
+      "status": "partial",
+      "reason": "Reviewed text files migrated; remaining contents still have legacy coverage."
+    },
+    {
+      "application": "xcode",
+      "path": "Library/Developer/Xcode/UserData/CodeSnippets",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "xcode",
+      "path": "Library/Developer/Xcode/UserData/FontAndColorThemes",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "xcode",
+      "path": "Library/Developer/Xcode/UserData/KeyBindings",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "yazi",
+      "path": ".config/yazi/theme.toml",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "yazi",
+      "path": ".config/yazi/yazi.toml",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "zed",
+      "path": ".config/zed/keymap.json",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "zed",
+      "path": ".config/zed/settings.json",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "zoom",
+      "path": "Library/Preferences/ZoomChat.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "zoom",
+      "path": "Library/Preferences/us.zoom.ZoomAutoUpdater.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "zoom",
+      "path": "Library/Preferences/us.zoom.xos.plist",
+      "directory": false,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "zoxide",
+      "path": "Library/Application Support/zoxide",
+      "directory": true,
+      "status": "legacy",
+      "reason": "Retained in Mackup pending app-specific review/export; not imported into Git."
+    },
+    {
+      "application": "zsh",
+      "path": ".zprofile",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "zsh",
+      "path": ".zshenv",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    },
+    {
+      "application": "zsh",
+      "path": ".zshrc",
+      "directory": false,
+      "status": "chezmoi",
+      "reason": "Reviewed text config is managed by chezmoi."
+    }
+  ]
+}

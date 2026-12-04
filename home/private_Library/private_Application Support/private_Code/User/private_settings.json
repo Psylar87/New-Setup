@@ -1,0 +1,30 @@
+{
+  "codeium.enableConfig": {
+    "*": true,
+    "swift": false,
+    "plaintext": true
+  },
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "lua": true,
+    "go": false
+  },
+  "editor.accessibilitySupport": "off",
+  "workbench.sideBar.location": "right",
+  "security.workspace.trust.untrustedFiles": "open",
+  "editor.fontFamily": "Hack Nerd Font",
+  "files.autoSave": "afterDelay",
+  "markdown-preview-github-styles.colorTheme": "dark",
+  "markdown-preview-github-styles.lightTheme": "dark_dimmed",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+  "lldb.library": "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/LLDB",
+  "lldb.launch.expressions": "native",
+  "github.copilot.editor.enableAutoCompletions": true,
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "git.openRepositoryInParentFolders": "never",
+  "editor.fontSize": 11
+}

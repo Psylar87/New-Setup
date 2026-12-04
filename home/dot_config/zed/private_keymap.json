@@ -1,0 +1,9 @@
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "shift-ctrl-up": "editor::AddSelectionAbove",
+      "shift-ctrl-down": "editor::AddSelectionBelow"
+    }
+  }
+]

@@ -1,0 +1,149 @@
+# ~/.config/fish/config.fish
+
+# -----------------------------
+# PATH / Environment
+# -----------------------------
+fish_add_path /opt/homebrew/bin
+fish_add_path /opt/homebrew/sbin
+fish_add_path $HOME/go/bin
+fish_add_path $HOME/.local/bin
+fish_add_path /opt/homebrew/opt/ffmpeg@6/bin
+
+set -gx VISUAL nvim
+set -gx EDITOR $VISUAL
+set -gx BAT_THEME "Catppuccin Mocha"
+set -gx MANPAGER ~/.manpager.sh
+
+set -gx LDFLAGS "-L/opt/homebrew/opt/ffmpeg@6/lib"
+set -gx CPPFLAGS "-I/opt/homebrew/opt/ffmpeg@6/include"
+set -gx DYLD_FALLBACK_LIBRARY_PATH /opt/homebrew/lib $DYLD_FALLBACK_LIBRARY_PATH
+
+# Rust (prefer env.fish if present)
+if test -f "$HOME/.cargo/env.fish"
+    source "$HOME/.cargo/env.fish"
+end
+
+# -----------------------------
+# Greeting (Figurine)
+# -----------------------------
+function fish_greeting
+    echo
+    if test -x {{ .chezmoi.homeDir }}/go/bin/figurine
+        {{ .chezmoi.homeDir }}/go/bin/figurine -f "3d.flf" Psylar87
+    end
+    echo
+    echo
+end
+
+# -----------------------------
+# Interactive-only setup
+# -----------------------------
+if status --is-interactive
+    # Ghostty re-center
+    if test "$TERM" = "xterm-ghostty"
+        osascript -e 'tell application "System Events" to keystroke "c" using {control down, option down}'
+    end
+
+    # zoxide (replace cd behavior)
+    if type -q zoxide
+        zoxide init fish --cmd cd | source
+    end
+
+    # fzf
+    if type -q fzf
+        fzf --fish | source
+    end
+    set -gx FZF_CTRL_T_OPTS "--preview 'bat -n --color=always --line-range :500 {}'"
+    set -gx FZF_ALT_C_OPTS "--preview 'eza --tree --color=always {} | head -200'"
+
+    # thefuck
+    if type -q thefuck
+        thefuck --alias | source
+    end
+
+    # atuin
+    if type -q atuin
+        atuin init fish | source
+    end
+
+    # chruby via bass (guarded)
+    if test -f /opt/homebrew/opt/chruby/share/chruby/chruby.sh
+        if type -q bass
+            bass source /opt/homebrew/opt/chruby/share/chruby/chruby.sh ';' source /opt/homebrew/opt/chruby/share/chruby/auto.sh ';' chruby ruby-3.1.3
+        end
+    end
+
+    # -----------------------------
+    # Abbreviations (alias-like)
+    # -----------------------------
+    abbr --add --global nv 'nvim'
+    abbr --add --global zsh 'nvim ~/.config/fish/config.fish'
+    abbr --add --global ohmyzsh 'code ~/.oh-my-zsh'
+    abbr --add --global lg 'lazygit'
+
+    abbr --add --global brew 'brew'
+    abbr --add --global ollama 'ollama run kimi-k2.5:cloud'
+    abbr --add --global speedtest 'fast --upload'
+    abbr --add --global ls 'eza --color=auto --icons -a --git'
+    abbr --add --global ll 'eza --color=auto --icons -a --git -l'
+    abbr --add --global cat 'bat'
+    abbr --add --global sys 'fastfetch'
+    abbr --add --global 'sys!' 'fastfetch -c all.jsonc'
+    abbr --add --global rm 'rm -i'
+
+    abbr --add --global icat 'kitty +kitten icat'
+    abbr --add --global mdl 'markdownlint-cli2'
+    abbr --add --global md 'gh markdown-preview'
+
+    abbr --add --global weather 'curl "wttr.in/Standish,Michigan?u&F"'
+    abbr --add --global star 'nc towel.blinkenlights.nl 23'
+end
+
+# -----------------------------
+# Functions
+# -----------------------------
+# Remote edit helper
+function sshedit
+    set -l src $argv[1]
+    if test -z "$src"
+        echo "Usage: sshedit user@host:/path/to/file"
+        return 1
+    end
+
+    set -l f /tmp/ssh-(date +%s)-(basename "$src")
+    scp "$src" "$f"; or return 1
+    nvim "$f"; or return 1
+    scp "$f" "$src"; or return 1
+    rm -f "$f"
+end
+
+# Auto-list on directory change (zsh chpwd equivalent)
+function __auto_ls_on_cd --on-variable PWD
+    if status --is-interactive
+        if type -q eza
+            eza --color=auto --icons -a --git
+        else
+            ls -la
+        end
+    end
+end
+
+# Colored stat
+function stat
+    set_color --bold cyan
+    command /usr/bin/stat $argv
+    set_color normal
+end
+
+# Yazi cwd handoff
+function yy
+    set -l tmp (mktemp -t yazi-cwd.XXXXXX)
+    yazi $argv --cwd-file="$tmp"
+    if test -f "$tmp"
+        set -l cwd (cat -- "$tmp")
+        if test -n "$cwd"; and test "$cwd" != "$PWD"
+            cd -- "$cwd"
+        end
+    end
+    rm -f -- "$tmp"
+end

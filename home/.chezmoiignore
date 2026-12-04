@@ -1,0 +1,21 @@
+# Credentials, generated state, and repositories are never imported wholesale.
+.DS_Store
+**/.DS_Store
+**/.git
+**/.git/**
+**/__pycache__/**
+**/*.pyc
+**/*.log
+**/*.bak
+.ssh/**
+.aws/**
+.gnupg/**
+.docker/config.json
+.config/gh/hosts.yml
+.config/exercism/user.json
+.config/fish/fish_variables
+.local/share/opencode/auth.json
+
+{{ if ne .chezmoi.os "darwin" }}
+Library/**
+{{ end }}

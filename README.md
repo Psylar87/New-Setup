@@ -1,146 +1,102 @@
 # New Machine Setup
 
-My macOS setup, application list, and dotfiles in one Git repository.
-**Homebrew installs software, chezmoi restores text configs, and shell scripts
-apply macOS customizations. No Nix or Ansible is required.**
+My apps and settings for setting up a Mac again—without Nix.
 
-This is a repeatable setup workflow, not a complete system image: Homebrew generally
-installs currently available package versions, and some application settings still
-use the legacy Mackup backup.
+- **Homebrew** installs apps, command-line tools, and fonts.
+- **chezmoi** keeps configuration files in this repository and restores them to the Mac.
+- **Setup scripts** handle macOS preferences, the Dock, wallpaper, and backups.
+- **Mackup** still backs up some app settings we haven't moved yet.
 
-## What manages what
+Run the commands below from the repository folder.
 
-| Component | Responsibility |
-| --- | --- |
-| `Brewfile` | Homebrew packages, applications, and fonts |
-| `Brewfile.mas` | Optional Mac App Store applications |
-| `home/` + chezmoi | Reviewed shell, Git, terminal, editor, theme, and CLI configs |
-| `scripts/setup.zsh` | Installation, config restore, macOS defaults, Dock, wallpaper, and optional Touch ID setup |
-| `scripts/backup.zsh` | Package updates/exports, wallpaper backup, config capture, legacy Mackup backup, and Git automation |
-| Machine-local files | Personal identity, greeting, weather location, and wallpaper path state |
-| Mackup | Remaining application preferences and data not yet migrated |
+## Set up a new Mac
 
-### Repository layout
-
-```text
-New-Setup/
-├── .chezmoiroot               # Makes home/ the chezmoi source-state root
-├── Brewfile
-├── Brewfile.mas
-├── Desktop.png               # Backed-up wallpaper
-├── config/dotfiles.json       # Allowlist for unattended config capture
-├── docs/                     # Mackup inventory and migration coverage
-├── home/                     # Version-controlled chezmoi source files
-└── scripts/
-    ├── setup.zsh
-    ├── restore-configs.zsh
-    ├── backup-configs.zsh
-    ├── backup.zsh
-    ├── dotfiles.py            # Restore, capture, verification, and safety checks
-    ├── inventory-mackup.py
-    └── tests/
-```
-
-## Set up a Mac
-
-This setup is intended for macOS and currently contains Apple Silicon Homebrew
-paths. Review the scripts and configs before using them on another machine,
-especially an Intel Mac. Some shell dependencies, including Oh My Zsh and the
-configured Ruby version, still need separate installation.
-
-1. Install Git/Xcode Command Line Tools if needed with `xcode-select --install`.
-2. Clone this repository and open its root directory.
-3. Sign into the Mac App Store if restoring App Store applications. Sign into
-   iCloud and let backups download if using the legacy iCloud Mackup backup.
-4. Run:
+1. Install Apple's Command Line Tools if needed: `xcode-select --install`.
+2. Clone this repository and open its folder in a terminal.
+3. Run:
 
 ```sh
 zsh scripts/setup.zsh
 ```
 
-The script installs Homebrew if missing, installs the Brewfile, asks about App Store
-apps and legacy Mackup restore, restores chezmoi configs, and applies the existing
-macOS/Dock/wallpaper customizations. It may restart Finder/Dock and asks before
-configuring Touch ID for sudo. **This is not a configs-only command.**
+This installs software, restores configs, and changes macOS settings. It asks about
+App Store apps, old Mackup backups, and Touch ID. Sign into the relevant accounts
+first if you want to restore from the App Store or iCloud.
 
-After setup, configure or privately restore the [machine-local settings](#machine-local-personal-settings)
-and reopen affected applications/shells.
+**Built for Apple Silicon Macs.** Review before using on another Mac. Oh My Zsh
+and the configured Ruby version still need separate installation.
 
-To install software without applying configs or macOS settings, use
-`brew bundle --file Brewfile` from the repository root. The separate App Store list
-is installed with `brew bundle --file Brewfile.mas`.
+Afterward, restore your [personal settings](#personal-settings-stay-local) and reopen your apps.
+This recreates the setup, not an exact system image or fixed software versions.
 
-## Restore dotfiles with chezmoi
-
-Reviewed text configs live under `home/`. `.chezmoiroot` keeps the Brewfiles,
-wallpaper, documentation, and setup scripts out of your home directory.
-chezmoi writes **regular files, not symlinks**.
-
-For a configs-only restore, from the repository root:
+## Restore just the configs
 
 ```sh
 brew install chezmoi python
 zsh scripts/restore-configs.zsh
 ```
 
-The restore command:
+This saves a backup, replaces the configs managed by this repo, and checks the result.
+Backups go in `~/.local/state/new-setup/backups/`. Other files, including local
+personal settings, are left alone. The restore script doesn't install apps or push anything.
 
-1. Backs up existing managed files and the local chezmoi config under
-   `~/.local/state/new-setup/backups/`.
-2. Points chezmoi at this checkout.
-3. Overwrites managed targets with the repository version, then verifies the result.
+Configs are stored under `home/` and restored as **regular files, not symlinks**.
+If you move the repository folder, rerun the restore command.
 
-Symlinks are backed up with both their link targets and a separate contents copy.
-Unmanaged files, including machine-local preferences, are left alone.
-Restore does not install applications, run chezmoi setup hooks, or commit/push changes.
-After moving this checkout, rerun the restore command to update chezmoi's source path.
+## Change a config
 
-To preview a checkout before restoring, run `chezmoi --source "$PWD" diff` from
-the repository root. After initialization, plain `chezmoi` commands use this checkout.
-
-## Daily edits and previews
+For example, edit Rex's config and apply the change:
 
 ```sh
 chezmoi edit --apply ~/.config/rex/init.lua
-chezmoi diff
-chezmoi status
 ```
 
-`chezmoi edit --apply` edits the repository source and applies it to the live file.
-When editing source files directly, use `chezmoi diff` and `chezmoi apply` afterward.
-These normal chezmoi commands do not create the restore wrapper's backup snapshots.
-Commit and push reviewed repository changes to preserve them in Git.
+This updates both the repository copy and the file the app uses.
+Use `chezmoi diff` to preview differences and `chezmoi status` to see what changed.
+Commit and push reviewed changes to save them on GitHub.
 
-The source names encode metadata: `dot_` represents a leading dot, `private_`
-preserves restrictive permissions, and `.tmpl` marks a template. `private_` is
-**not encryption**. Home-directory paths in shell configs are templated for restore
-on another account. macOS application-support files are skipped on other platforms.
+If you edit files under `home/` directly, run `chezmoi apply` afterward.
+Unlike the restore script, ordinary chezmoi edits/apply do not create backup snapshots.
 
-### Add another config
+<details>
+<summary>Add another config</summary>
 
-Review it for personal data and credentials before importing it:
+Check the file for personal data and credentials first:
 
 ```sh
 chezmoi add --secrets=error ~/.config/APP/config
 chezmoi diff
 ```
 
-For automatic capture, also add its exact target path or an intentionally scoped
-directory to `config/dotfiles.json`. Capture only considers already-managed files;
-it does not discover every new file in an allowlisted directory. Templates and
-encrypted files require manual edit/merge rather than automatic plaintext capture.
+For automatic backup, also add its path to `config/dotfiles.json`.
+New files are never picked up automatically just because they are in the same folder.
+Templates and encrypted files need manual editing/merging.
 
-## Machine-local personal settings
+chezmoi filenames use `dot_` for a leading dot, `private_` for restrictive permissions,
+and `.tmpl` for a template. **`private_` does not mean encrypted.**
 
-Personal values are deliberately **not restored from this public repository**:
+</details>
+
+## Personal settings stay local
+
+These are kept on the Mac, **not in this public repository**:
 
 - Git identity: `~/.gitconfig.local`, included by the managed `~/.gitconfig`.
 - Zsh greeting/weather preferences: `~/.config/new-setup/local.zsh`.
 - Fish greeting/weather preferences: `~/.config/new-setup/local.fish`.
 - Wallpaper path/change state: `~/.local/state/new-setup/last_wallpaper_state.txt`.
 
-These paths are excluded from chezmoi and Git capture. Keep a separate private
-backup if you want them available on a new machine. Configure a new machine with:
+Keep a separate private backup of these files, or recreate them on a new Mac.
+Without a saved weather location, `weather` tells you how to set one.
+
+**Git commit names/emails are public too.** Use your GitHub username and noreply
+address for this repository. Removing information from today's files does not
+remove it from old commits.
+
+<details>
+<summary>Set up personal settings on a new Mac</summary>
+
+Set your normal Git identity:
 
 ```sh
 umask 077
@@ -165,91 +121,77 @@ set -gx DOTFILES_GREETING 'Hello'
 set -gx DOTFILES_WEATHER_LOCATION 'YourCity,YourRegion'
 ```
 
-Set the local shell files to mode `600`. Reopen the shell to load them.
-Without a local greeting, the default is `Hello`; without a local location,
-`weather` explains how to configure it rather than guessing your location.
+Set the local shell files to mode `600` so only your user can read/write them.
+Reopen the shell to load the settings.
 
-Git commit metadata is public independently of config files. For this public
-repository, configure a repository-local username and GitHub noreply email:
+For commits in this public repository, use a separate GitHub identity:
 
 ```sh
 git config --local user.name "YOUR_GITHUB_USERNAME"
 git config --local user.email "YOUR_GITHUB_NOREPLY_EMAIL"
 ```
 
-Use the noreply address shown in GitHub's email settings. This does not change
-your machine-local identity for other repositories. Deleting personal values from
-the current files does **not** erase previously published commits.
+Find your noreply address in GitHub's email settings. These last two commands only
+affect this repository, not your other projects.
 
-## Backups and automatic publishing
+</details>
+
+## Back up changes
+
+To copy approved config changes from your Mac back into the repository:
 
 ```sh
-# Capture configs only; no application updates, Git commit, or push:
 zsh scripts/backup-configs.zsh
+```
 
-# Full workflow; still updates packages and creates a commit, but does not push:
+This **does not commit or push**. Review the changes before publishing them.
+
+Remember: **restore = repo → Mac; backup = Mac → repo.**
+
+**The full `scripts/backup.zsh` workflow is different:** it also updates software,
+backs up wallpaper, runs Mackup, and **automatically commits and pushes on `main`**.
+`AUTO_PUSH=false` stops the push, but it still updates software and creates a commit.
+
+Checks stop publishing when they find possible secrets, local-only personal settings,
+conflicting edits, or existing staged work. Templates need manual review.
+These checks help, but **always review what you publish**.
+
+<details>
+<summary>Run or schedule the full backup</summary>
+
+```sh
+# Updates software and commits, but does not push:
 AUTO_PUSH=false zsh scripts/backup.zsh
 ```
 
-**The full backup script automatically commits and pushes on `main` by default.**
-`AUTO_PUSH=false` disables pushing, **not committing**. Config-only capture neither
-commits nor pushes and is the appropriate command when you want to review changes first.
-
-The full script updates Homebrew packages/casks and Spicetify, exports the Brewfiles,
-backs up changed wallpaper, runs the optional legacy Mackup backup, and captures
-approved chezmoi configs. It then stages managed repository paths and commits/pushes
-changes on `main` when an upstream is available. Another branch skips commit/push,
-not the earlier update/capture steps.
-
-The source of truth has two directions:
-
-- **Restore:** repository → live files.
-- **Capture:** live files → repository. Backup never runs `chezmoi apply`.
-
-New files must first be reviewed, explicitly added with chezmoi, and allowlisted.
-Unmanaged credential files are not swept up by recursive config capture.
-
-Templates/encrypted files are not flattened into plaintext by automatic capture.
-If a live template differs from the source, backup stops for manual edit/merge.
-Unapplied edits to a tracked source file also stop capture rather than being overwritten.
-Possible secrets stop capture before Git commit/push; detection is a safeguard,
-not a guarantee, so review changes before publishing. Existing staged user work
-also prevents the script from making an automatic commit.
-Privacy checks reject inline Git identity, literal weather locations, and
-accidentally copied local-preference files before capture/publication.
-
-The wallpaper image remains in `Desktop.png`; its original path and change state
-stay local. Logs, pre-restore backups, and local preferences are not Git backup targets.
-
-To schedule the existing full workflow, use its absolute path, for example:
+Example cron entry (not installed automatically):
 
 ```cron
 # Every day at 13:00 in the machine's local timezone; commits and pushes by default.
 0 13 * * * /bin/zsh /path/to/New-Setup/scripts/backup.zsh
 ```
 
-This is an example, not a schedule installed by the restore command. If cron uses a
-limited `PATH`, make the Homebrew `python3` executable available there as well.
+Make sure cron can find Homebrew's `python3`. Other branches skip committing/pushing,
+but still run the earlier update and backup steps.
 
-## Remaining Mackup coverage
+</details>
 
-Mackup is **not retired yet**. Setup optionally restores legacy settings before
-chezmoi and can recreate `~/.mackup.cfg` for the selected storage backend; review any
-existing custom Mackup configuration before choosing that option. Scheduled backup
-uses the existing Mackup configuration and retains its copy-based backup until
-remaining app settings, preferences, and sensitive data have replacement coverage.
+## Why is Mackup still here?
 
-See [migration coverage and remaining work](docs/mackup-migration.md) and
-[the path-by-path inventory](docs/mackup-inventory.json).
-`LEGACY_MACKUP=false` skips the legacy backup step; do not disable it until the
-remaining coverage is accounted for. The old link-uninstall workaround is no longer used.
-The chezmoi/Git safeguards do not change what Mackup copies to its configured storage.
+Some app preferences and data do not have a replacement backup yet.
+**Don't remove Mackup or disable it until that coverage is replaced.**
+
+See [what has moved and what remains](docs/mackup-migration.md) or the
+[full inventory](docs/mackup-inventory.json).
+`LEGACY_MACKUP=false` skips Mackup during backup. Setup can recreate `~/.mackup.cfg`,
+so review any custom Mackup settings first. Git safety checks do not control what
+Mackup copies to its own storage.
 
 ## Rex
 
-Rex's source is `home/dot_config/rex/init.lua`. Choose **Reload Config** in Rex
-after restoring or editing. `cmd+k` clears the terminal, and `ctrl+alt+s` opens the
-session picker. Font and theme settings remain manual in Rex Settings.
+- **cmd+k:** clear the terminal.
+- **ctrl+alt+s:** open the session picker.
+- Choose **Reload Config** after restoring/editing. Set fonts and themes in Rex Settings.
 
 ## Checks and tests
 
@@ -259,12 +201,6 @@ python3 scripts/dotfiles.py check
 python3 -m unittest discover -s scripts/tests -v
 ```
 
-`audit` checks repository source files for the configured secret/privacy risks.
-`check` verifies live managed files against the repository. Neither command runs
-the full backup script or publishes changes.
-
-Tests use isolated homes/repositories. Full-backup tests stub app/package commands
-and never push; they do not run your actual system setup or scheduled backup.
-Coverage includes restore snapshots, regular-file deployment, local preference
-preservation, source-edit protection, privacy/secret rejection, weather helpers,
-and backup commit/staging behavior.
+`audit` checks the repo for configured secret/privacy risks. `check` compares the
+Mac's managed configs with the repo. Tests use temporary homes/repositories; they
+do not update your software or push changes.

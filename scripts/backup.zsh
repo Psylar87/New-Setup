@@ -12,7 +12,6 @@ WALLPAPER_STATE_FILE="${SCRIPT_DIR}/last_wallpaper_state.txt"
 
 TARGET_BRANCH="main"
 AUTO_PUSH="${AUTO_PUSH:-true}"
-KEEP_MACKUP_UNINSTALL="${KEEP_MACKUP_UNINSTALL:-true}"
 
 LOCK_DIR="${SCRIPT_DIR}/.backup.lock"
 
@@ -147,11 +146,6 @@ fi
 
 # -------- Mackup --------
 run_optional_if_exists mackup "Running Mackup backup" mackup backup --force
-if [[ "${KEEP_MACKUP_UNINSTALL}" == "true" ]]; then
-    run_optional_if_exists mackup "Running Mackup uninstall" mackup link uninstall --force
-else
-    log "Skipping Mackup uninstall (KEEP_MACKUP_UNINSTALL=false)"
-fi
 
 # -------- Git commit/push --------
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then

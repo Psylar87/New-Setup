@@ -1,11 +1,11 @@
 tap "anomalyco/tap"
 tap "blinks44/tap"
-tap "enigmaticdb/super-secret-tap"
-tap "gromgit/brewtils"
+tap "enigmaticdb/super-secret-tap", trusted: true
+tap "gromgit/brewtils", trusted: true
 tap "homebrew/core"
-tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git"
+tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
 tap "teddychan/tap", trusted: { casks: ["ice-2"] }
-tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch"
+tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch", trusted: true
 brew "arp-scan"
 brew "libyaml"
 brew "openssl@3"

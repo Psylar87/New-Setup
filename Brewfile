@@ -121,6 +121,7 @@ brew "zsh-syntax-highlighting"
 brew "anomalyco/tap/opencode-v2", trusted: true
 cask "aldente"
 cask "appcleaner"
+cask "chatgpt"
 cask "claude"
 cask "cleanmymac"
 cask "cloudmounter"

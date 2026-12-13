@@ -145,6 +145,7 @@ cask "gimp"
 cask "google-chrome"
 cask "gpg-suite"
 cask "handbrake-app"
+cask "helium-browser"
 cask "anomalyco/tap/hex", trusted: true
 cask "homerow"
 cask "hush"

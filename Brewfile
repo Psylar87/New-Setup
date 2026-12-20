@@ -3,6 +3,7 @@ tap "blinks44/tap"
 tap "enigmaticdb/super-secret-tap", trusted: true
 tap "gromgit/brewtils", trusted: true
 tap "homebrew/core"
+tap "psylar87/tap"
 tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
 tap "teddychan/tap", trusted: { casks: ["ice-2"] }
 tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch", trusted: true
@@ -59,6 +60,7 @@ brew "go"
 brew "gobuster"
 brew "golangci-lint"
 brew "gopls"
+brew "goreleaser"
 brew "gowall"
 brew "htop"
 brew "hugo"
@@ -118,6 +120,7 @@ brew "zoxide"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "anomalyco/tap/opencode-v2", trusted: true
+brew "psylar87/tap/gotab", trusted: true
 cask "aldente"
 cask "appcleaner"
 cask "chatgpt"

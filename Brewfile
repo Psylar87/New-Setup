@@ -124,7 +124,6 @@ brew "psylar87/tap/gotab", trusted: true
 cask "aldente"
 cask "appcleaner"
 cask "chatgpt"
-cask "claude"
 cask "cleanmymac"
 cask "cloudmounter"
 cask "cork"
